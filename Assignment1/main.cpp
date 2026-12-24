@@ -13,6 +13,7 @@ int main(){
     circle.setPosition({100, 100});
     rectangle.setPosition({340, 560});
     window.setFramerateLimit({60});
+    int count = 0;
 
     while(window.isOpen())
     {
@@ -49,7 +50,13 @@ int main(){
         //bounds
         auto circleBound = circle.getGlobalBounds();
         auto paddleBound = rectangle.getGlobalBounds();
-        if(circleBound.findIntersection(paddleBound) && velocity.y > 0){ velocity.y = -velocity.y;}
+        if(circleBound.findIntersection(paddleBound) && velocity.y > 0){ 
+            velocity.y = -velocity.y;
+            count++;
+            cout << "Score: " << count << endl;
+            velocity.x = velocity.x * 2;
+            velocity.y = velocity.y * 2;
+        }
 
         window.clear();
         window.draw(circle);
