@@ -9,11 +9,15 @@ int main(){
     sf::CircleShape circle({30});
     sf::Vector2f velocity({3.f, 3.f});
     sf::RectangleShape rectangle({120, 20});
+    sf::Font font("C:/Windows/Fonts/arial.ttf");
+    sf::Text text(font);
+      sf::Text score(font);
    
     circle.setPosition({100, 100});
     rectangle.setPosition({340, 560});
     window.setFramerateLimit({60});
     int count = 0;
+    score.setString("Score: ");
 
     while(window.isOpen())
     {
@@ -43,8 +47,18 @@ int main(){
             velocity.y = -velocity.y ;
         }
         if( circle.getPosition().y + 60 >= 600){
-            cout<< "game over"<< endl;
-            window.close();
+            text.setString("Game Over");
+            text.setPosition({300, 300});
+            text.setCharacterSize(40);
+            window.clear();
+            window.draw(text);
+            window.display();
+            circle.setPosition({100, 100});
+            velocity.x = 3.f;
+            velocity.y = 3.f;
+            count = 0;
+            score.setString("Score: " + std::to_string(count));
+            sf::sleep(sf::seconds(2));
         }
         
         //bounds
@@ -53,7 +67,7 @@ int main(){
         if(circleBound.findIntersection(paddleBound) && velocity.y > 0){ 
             velocity.y = -velocity.y;
             count++;
-            cout << "Score: " << count << endl;
+            score.setString("Score: " + std::to_string(count));
             velocity.x = velocity.x * 2;
             velocity.y = velocity.y * 2;
         }
@@ -61,6 +75,7 @@ int main(){
         window.clear();
         window.draw(circle);
         window.draw(rectangle);
+        window.draw(score);
         window.display();
     }
 
